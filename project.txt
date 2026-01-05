@@ -1,0 +1,452 @@
+mysql> CREATE DATABASE project;
+Query OK, 1 row affected (0.05 sec)
+
+mysql> USE project;
+Database changed
+mysql> CREATE TABLE books (
+    -> book_id INT PRIMARY KEY,
+    -> title VARCHAR(100),
+    -> author VARCHAR(50),
+    -> available_copies INT
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> desc books;
++------------------+--------------+------+-----+---------+-------+
+| Field            | Type         | Null | Key | Default | Extra |
++------------------+--------------+------+-----+---------+-------+
+| book_id          | int          | NO   | PRI | NULL    |       |
+| title            | varchar(100) | YES  |     | NULL    |       |
+| author           | varchar(50)  | YES  |     | NULL    |       |
+| available_copies | int          | YES  |     | NULL    |       |
++------------------+--------------+------+-----+---------+-------+
+4 rows in set (0.03 sec)
+
+mysql> INSERT  INTO BOOKS values(
+    -> '01','Dark','baron'),
+    -> ('02','Breakingbad','vince'),
+    -> ('03','boys','fred'),
+    -> ('04','got','david');
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> INSERT  INTO BOOKS values
+    -> ('01','Dark','baron','50'),
+    -> ('02','Breakingbad','vince','65'),
+    -> ('03','boys','fred','70'),
+    -> ('04','got','david','100');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from books;
++---------+-------------+--------+------------------+
+| book_id | title       | author | available_copies |
++---------+-------------+--------+------------------+
+|       1 | Dark        | baron  |               50 |
+|       2 | Breakingbad | vince  |               65 |
+|       3 | boys        | fred   |               70 |
+|       4 | got         | david  |              100 |
++---------+-------------+--------+------------------+
+4 rows in set (0.00 sec)
+
+mysql> CREATE TABLE members (
+    -> member_id INT PRIMARY KEY,
+    -> member_name VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO members values
+    -> ('1','kichu'),
+    -> ('2','enba'),
+    -> ('3','giri'),
+    -> ('4','abi'),
+    -> ('5','hardeep');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> desc members;
++-------------+-------------+------+-----+---------+-------+
+| Field       | Type        | Null | Key | Default | Extra |
++-------------+-------------+------+-----+---------+-------+
+| member_id   | int         | NO   | PRI | NULL    |       |
+| member_name | varchar(50) | YES  |     | NULL    |       |
++-------------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> select * from members;
++-----------+-------------+
+| member_id | member_name |
++-----------+-------------+
+|         1 | kichu       |
+|         2 | enba        |
+|         3 | giri        |
+|         4 | abi         |
+|         5 | hardeep     |
++-----------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> ALTER TABLE books
+    -> ADD price int;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO members values
+    -> ('6','erokshik');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> DELETE FROM members WHERE member_name='erokshik';
+Query OK, 1 row affected (0.01 sec)
+
+mysql> ALTER TABLE phoneno
+    -> ADD ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 2
+mysql> ALTER TABLE members
+    -> ADD phone int;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> insert into members values
+    -> ('0','ksi');
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> UPDATE members
+    -> SET phone = 6379056242
+    -> WHERE member_id = 1;
+ERROR 1264 (22003): Out of range value for column 'phone' at row 1
+mysql> desc members;
++-------------+-------------+------+-----+---------+-------+
+| Field       | Type        | Null | Key | Default | Extra |
++-------------+-------------+------+-----+---------+-------+
+| member_id   | int         | NO   | PRI | NULL    |       |
+| member_name | varchar(50) | YES  |     | NULL    |       |
+| phone       | int         | YES  |     | NULL    |       |
++-------------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> ALTER members MODIFY phone varchar(10);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'members MODIFY phone varchar(10)' at line 1
+mysql> ALTER TABLE members MODIFY phone varchar(10);
+Query OK, 5 rows affected (0.06 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> UPDATE members
+    -> SET phone = '6379056242'
+    -> WHERE member_id = 1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE members
+    -> SET phone = '5623562314'
+    -> WHERE member_id = 2;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE members
+    -> SET phone = '6374252521'
+    -> WHERE member_id = 3;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE members
+    -> SET phone = '4569762314'
+    -> WHERE member_id = 4;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE members
+    -> SET phone = '9487252521'
+    -> WHERE member_id = 5;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *
+    ->  from members;
++-----------+-------------+------------+
+| member_id | member_name | phone      |
++-----------+-------------+------------+
+|         1 | kichu       | 6379056242 |
+|         2 | enba        | 5623562314 |
+|         3 | giri        | 6374252521 |
+|         4 | abi         | 4569762314 |
+|         5 | hardeep     | 9487252521 |
++-----------+-------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> CREATE TABLE book_issue (
+    -> issue_id INT PRIMARY KEY,
+    -> book_id INT,
+    -> member_id INT,
+    -> issue_date DATE,
+    -> return_date DATE,
+    -> FOREIGN KEY (book_id) REFERENCES books(book_id),
+    -> FOREIGN KEY (member_id) REFERENCES
+    -> members(member_id)
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> commit;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> Terminal close -- exit!
+mysql> use project;
+Database changed
+mysql> INSERT INTO book_issue VALUES 
+    -> ('001','1','1','2025-01-05','2025-01-12');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select * from book_issue;
++----------+---------+-----------+------------+-------------+
+| issue_id | book_id | member_id | issue_date | return_date |
++----------+---------+-----------+------------+-------------+
+|        1 |       1 |         1 | 2025-01-05 | 2025-01-12  |
++----------+---------+-----------+------------+-------------+
+1 row in set (0.00 sec)
+
+mysql> TRUNCATE TABLE book_issue;
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> select * from book_issue;
+Empty set (0.00 sec)
+
+mysql> desc book_issue;
++-------------+------+------+-----+---------+-------+
+| Field       | Type | Null | Key | Default | Extra |
++-------------+------+------+-----+---------+-------+
+| issue_id    | int  | NO   | PRI | NULL    |       |
+| book_id     | int  | YES  | MUL | NULL    |       |
+| member_id   | int  | YES  | MUL | NULL    |       |
+| issue_date  | date | YES  |     | NULL    |       |
+| return_date | date | YES  |     | NULL    |       |
++-------------+------+------+-----+---------+-------+
+5 rows in set (0.01 sec)
+
+mysql> INSERT INTO book_issue VALUES 
+    -> ('001','1','1','2025-01-05','2025-01-12');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO book_issue VALUES 
+    -> ('002','4','3','2025-01-01','2025-01-25'),
+    -> ('002','4','3','2025-01-01','2025-01-25')
+    -> ^C
+mysql> INSERT INTO book_issue VALUES 
+    -> ('002','4','3','2025-01-01','2025-01-25'),
+    -> ('003','3','2','2025-01-02','2025-02-15'),
+    -> ('004','1','5','2025-01-03','2025-03-04'),
+    -> ('005','2','4','2025-01-05','2025-01-14');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from book_issue;
++----------+---------+-----------+------------+-------------+
+| issue_id | book_id | member_id | issue_date | return_date |
++----------+---------+-----------+------------+-------------+
+|        1 |       1 |         1 | 2025-01-05 | 2025-01-12  |
+|        2 |       4 |         3 | 2025-01-01 | 2025-01-25  |
+|        3 |       3 |         2 | 2025-01-02 | 2025-02-15  |
+|        4 |       1 |         5 | 2025-01-03 | 2025-03-04  |
+|        5 |       2 |         4 | 2025-01-05 | 2025-01-14  |
++----------+---------+-----------+------------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> show table book_issue;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'book_issue' at line 1
+mysql> show CREATE TABLE book_issue;
++------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table      | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
++------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| book_issue | CREATE TABLE `book_issue` (
+  `issue_id` int NOT NULL,
+  `book_id` int DEFAULT NULL,
+  `member_id` int DEFAULT NULL,
+  `issue_date` date DEFAULT NULL,
+  `return_date` date DEFAULT NULL,
+  PRIMARY KEY (`issue_id`),
+  KEY `book_id` (`book_id`),
+  KEY `member_id` (`member_id`),
+  CONSTRAINT `book_issue_ibfk_1` FOREIGN KEY (`book_id`) REFERENCES `books` (`book_id`),
+  CONSTRAINT `book_issue_ibfk_2` FOREIGN KEY (`member_id`) REFERENCES `members` (`member_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> ALTER TABLE book_issue
+    -> DROP FOREIGN KEY book_issue_ibfk_1;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE book_issue
+    -> DROP FOREIGN KEY book_issue_ibfk_2;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE book_issue
+    -> ADD constraint fk_book
+    -> FOREIGNKEY (book_id)
+    -> REFERENCES books(book_id)
+    -> ON DELETE cascade;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FOREIGNKEY (book_id)
+REFERENCES books(book_id)
+ON DELETE cascade' at line 3
+mysql> ALTER TABLE book_issue
+    -> ADD constraint fk_book
+    -> FOREIGN KEY (book_id)
+    -> REFERENCES books(book_id) 
+    -> ON DELETE CASCADE;
+Query OK, 5 rows affected (0.10 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> desc book_issue;
++-------------+------+------+-----+---------+-------+
+| Field       | Type | Null | Key | Default | Extra |
++-------------+------+------+-----+---------+-------+
+| issue_id    | int  | NO   | PRI | NULL    |       |
+| book_id     | int  | YES  | MUL | NULL    |       |
+| member_id   | int  | YES  | MUL | NULL    |       |
+| issue_date  | date | YES  |     | NULL    |       |
+| return_date | date | YES  |     | NULL    |       |
++-------------+------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> ALTER TABLE book_issue
+    -> ADD constraint fk_member
+    -> FOREIGN KEY (member_id)
+    -> REFERENCES members(member_id) 
+    -> ON DELETE SET NULL;
+Query OK, 5 rows affected (0.10 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SHOW CREATE TABLE book_issue;
++------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table      | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
++------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| book_issue | CREATE TABLE `book_issue` (
+  `issue_id` int NOT NULL,
+  `book_id` int DEFAULT NULL,
+  `member_id` int DEFAULT NULL,
+  `issue_date` date DEFAULT NULL,
+  `return_date` date DEFAULT NULL,
+  PRIMARY KEY (`issue_id`),
+  KEY `fk_book` (`book_id`),
+  KEY `fk_member` (`member_id`),
+  CONSTRAINT `fk_book` FOREIGN KEY (`book_id`) REFERENCES `books` (`book_id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_member` FOREIGN KEY (`member_id`) REFERENCES `members` (`member_id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> desc book_issue;
++-------------+------+------+-----+---------+-------+
+| Field       | Type | Null | Key | Default | Extra |
++-------------+------+------+-----+---------+-------+
+| issue_id    | int  | NO   | PRI | NULL    |       |
+| book_id     | int  | YES  | MUL | NULL    |       |
+| member_id   | int  | YES  | MUL | NULL    |       |
+| issue_date  | date | YES  |     | NULL    |       |
+| return_date | date | YES  |     | NULL    |       |
++-------------+------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO book_issue
+    -> VALUES
+    -> ('006','2','5','2025-01-05','2025-01-13');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> DELETE FROM members WHERE member_id = 5;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM book_issue;
++----------+---------+-----------+------------+-------------+
+| issue_id | book_id | member_id | issue_date | return_date |
++----------+---------+-----------+------------+-------------+
+|        1 |       1 |         1 | 2025-01-05 | 2025-01-12  |
+|        2 |       4 |         3 | 2025-01-01 | 2025-01-25  |
+|        3 |       3 |         2 | 2025-01-02 | 2025-02-15  |
+|        4 |       1 |      NULL | 2025-01-03 | 2025-03-04  |
+|        5 |       2 |         4 | 2025-01-05 | 2025-01-14  |
+|        6 |       2 |      NULL | 2025-01-05 | 2025-01-13  |
++----------+---------+-----------+------------+-------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT * FROM book_issue WHERE issue_id=5;
++----------+---------+-----------+------------+-------------+
+| issue_id | book_id | member_id | issue_date | return_date |
++----------+---------+-----------+------------+-------------+
+|        5 |       2 |         4 | 2025-01-05 | 2025-01-14  |
++----------+---------+-----------+------------+-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM book_issue WHERE issue_id=6;
++----------+---------+-----------+------------+-------------+
+| issue_id | book_id | member_id | issue_date | return_date |
++----------+---------+-----------+------------+-------------+
+|        6 |       2 |      NULL | 2025-01-05 | 2025-01-13  |
++----------+---------+-----------+------------+-------------+
+1 row in set (0.00 sec)
+
+mysql> START TRANSACTION;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> INSERT into book_issue values
+    -> ('7','3','3','2025-01-09','2025-02-13');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> savepoint sp1;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> INSERT into book_issue values
+    -> ('8','1','4','2025-01-19','2025-02-13');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> ROLLBACK to sp1;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> commit;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT * from book_issue;
++----------+---------+-----------+------------+-------------+
+| issue_id | book_id | member_id | issue_date | return_date |
++----------+---------+-----------+------------+-------------+
+|        1 |       1 |         1 | 2025-01-05 | 2025-01-12  |
+|        2 |       4 |         3 | 2025-01-01 | 2025-01-25  |
+|        3 |       3 |         2 | 2025-01-02 | 2025-02-15  |
+|        4 |       1 |      NULL | 2025-01-03 | 2025-03-04  |
+|        5 |       2 |         4 | 2025-01-05 | 2025-01-14  |
+|        6 |       2 |      NULL | 2025-01-05 | 2025-01-13  |
+|        7 |       3 |         3 | 2025-01-09 | 2025-02-13  |
++----------+---------+-----------+------------+-------------+
+7 rows in set (0.00 sec)
+
+mysql> RENAME TABLE book_issue TO library_iisue;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> show tables;
++-------------------+
+| Tables_in_project |
++-------------------+
+| books             |
+| library_iisue     |
+| members           |
++-------------------+
+3 rows in set (0.00 sec)
+
+mysql> DROP TABLE library_issue;
+ERROR 1051 (42S02): Unknown table 'project.library_issue'
+mysql> DROP TABLE library_iisue;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> SHOW tables;
++-------------------+
+| Tables_in_project |
++-------------------+
+| books             |
+| members           |
++-------------------+
+2 rows in set (0.00 sec)
+
+mysql> select * from library_iisue;
+ERROR 1146 (42S02): Table 'project.library_iisue' doesn't exist
+mysql> COMMIT:
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ':' at line 1
+mysql> COMMIT;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> Terminal close -- exit!
